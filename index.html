@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinika Furnishers | Premium Furniture & Interior Design | Haldwani</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldHover: '#b5952f',
+                            cream: '#f9f7f2',
+                            gray: '#333333'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b5952f;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover .img-zoom {
+            transform: scale(1.1);
+        }
+
+        /* Navigation Active State */
+        .nav-link.active {
+            color: #d4af37;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-gray bg-white antialiased overflow-x-hidden">
+
+    <!-- Page Loader -->
+    <div id="loader">
+        <div class="text-center">
+            <h1 class="font-serif text-4xl text-brand-dark mb-2">Vinika Furnishers</h1>
+            <div class="w-16 h-1 bg-brand-gold mx-auto animate-pulse"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-gold text-white flex items-center justify-center rounded-sm font-serif text-xl font-bold group-hover:bg-brand-dark transition-colors">V</div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl font-bold text-white tracking-wide group-hover:text-brand-gold transition-colors" id="nav-logo-text">Vinika</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-white/80" id="nav-sub-text">Furnishers</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-brand-gold transition-colors text-sm uppercase tracking-wider font-medium">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-brand-gold transition-colors text-sm uppercase tracking-wider font-medium">About</a>
+                <a href="#gallery" class="nav-link text-white hover:text-brand-gold transition-colors text-sm uppercase tracking-wider font-medium">Gallery</a>
+                <a href="#services" class="nav-link text-white hover:text-brand-gold transition-colors text-sm uppercase tracking-wider font-medium">Services</a>
+                <a href="#reviews" class="nav-link text-white hover:text-brand-gold transition-colors text-sm uppercase tracking-wider font-medium">Reviews</a>
+                <a href="#contact" class="px-6 py-2 bg-brand-gold text-white hover:bg-brand-goldHover transition-colors rounded-sm text-sm uppercase tracking-wider font-medium shadow-lg">Contact Us</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-dark z-40 transform translate-x-full md:hidden flex flex-col justify-center items-center space-y-8">
+            <button id="close-menu" class="absolute top-6 right-6 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <a href="#home" class="mobile-link text-2xl text-white font-serif hover:text-brand-gold">Home</a>
+            <a href="#about" class="mobile-link text-2xl text-white font-serif hover:text-brand-gold">About</a>
+            <a href="#gallery" class="mobile-link text-2xl text-white font-serif hover:text-brand-gold">Gallery</a>
+            <a href="#services" class="mobile-link text-2xl text-white font-serif hover:text-brand-gold">Services</a>
+            <a href="#contact" class="mobile-link text-2xl text-white font-serif hover:text-brand-gold">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="Luxury Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 container mx-auto px-6 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <p class="text-brand-gold uppercase tracking-[0.3em] mb-4 text-sm md:text-base font-bold">Est. Haldwani, Uttarakhand</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 leading-tight">
+                Crafting Spaces <br> <span class="italic font-light text-brand-gold">&</span> Memories
+            </h1>
+            <p class="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+                Premium furniture manufacturing and bespoke interior design solutions tailored to your lifestyle.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#gallery" class="px-8 py-4 bg-brand-gold text-white rounded-sm hover:bg-brand-goldHover transition-all transform hover:-translate-y-1 shadow-lg uppercase tracking-wider text-sm font-bold">
+                    View Collection
+                </a>
+                <a href="https://wa.me/919971017005" target="_blank" class="px-8 py-4 border border-white text-white rounded-sm hover:bg-white hover:text-brand-dark transition-all transform hover:-translate-y-1 shadow-lg uppercase tracking-wider text-sm font-bold">
+                    <i class="fab fa-whatsapp mr-2"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 bg-brand-cream">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-brand-gold"></div>
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=1000&auto=format&fit=crop" alt="About Vinika" class="w-full h-[500px] object-cover rounded-sm shadow-xl">
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-xl hidden md:block">
+                            <p class="font-serif text-4xl font-bold text-brand-gold">10+</p>
+                            <p class="text-sm uppercase tracking-wider text-gray-500">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <p class="text-brand-gold font-bold uppercase tracking-widest mb-2">About Us</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark font-bold mb-6">Redefining Elegance in Every Detail</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Located in the heart of Haldwani, Uttarakhand, Vinika Furnishers is your premier destination for high-quality furniture and interior design. We blend traditional craftsmanship with modern aesthetics to create pieces that are not just functional, but works of art.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Whether you are looking for a custom sofa, a complete bedroom set, or a full home makeover, our team of expert designers and craftsmen are dedicated to bringing your vision to life.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-brand-gold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Premium Quality</h4>
+                                <p class="text-sm text-gray-500">Finest materials sourced.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-brand-gold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Custom Designs</h4>
+                                <p class="text-sm text-gray-500">Tailored to your space.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-brand-gold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Expert Craftsmen</h4>
+                                <p class="text-sm text-gray-500">Years of expertise.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-brand-gold mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Timely Delivery</h4>
+                                <p class="text-sm text-gray-500">We value your time.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Signature_sample.svg" alt="Signature" class="h-12 opacity-60">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-brand-gold font-bold uppercase tracking-widest mb-2">Our Portfolio</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-dark font-bold">Furniture Gallery</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
+                <button class="filter-btn active px-6 py-2 border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white transition-all rounded-sm uppercase text-xs tracking-wider font-bold" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white transition-all rounded-sm uppercase text-xs tracking-wider font-bold" data-filter="sofa">Sofas</button>
+                <button class="filter-btn px-6 py-2 border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white transition-all rounded-sm uppercase text-xs tracking-wider font-bold" data-filter="bed">Beds</button>
+                <button class="filter-btn px-6 py-2 border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white transition-all rounded-sm uppercase text-xs tracking-wider font-bold" data-filter="dining">Dining</button>
+                <button class="filter-btn px-6 py-2 border border-brand-dark text-brand-dark hover:bg-brand-dark hover:text-white transition-all rounded-sm uppercase text-xs tracking-wider font-bold" data-filter="wardrobe">Wardrobes</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- Item 1 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="sofa" data-aos="fade-up">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop" alt="Luxury Sofa" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Royal Chesterfield</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Premium Leather Sofa</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="bed" data-aos="fade-up" data-aos-delay="100">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1505693416388-b0346ef414e9?q=80&w=800&auto=format&fit=crop" alt="Modern Bed" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">King's Comfort</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Upholstered King Size</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="dining" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?q=80&w=800&auto=format&fit=crop" alt="Dining Set" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Family Feast</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">6-Seater Teak Wood</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="wardrobe" data-aos="fade-up">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?q=80&w=800&auto=format&fit=crop" alt="Wardrobe" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Sleek Storage</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Sliding Door Wardrobe</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="sofa" data-aos="fade-up" data-aos-delay="100">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=800&auto=format&fit=crop" alt="Sectional Sofa" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">L-Shape Elegance</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Fabric Sectional</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item group relative overflow-hidden rounded-sm shadow-lg cursor-pointer" data-category="bed" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-zoom-container h-80">
+                        <img src="https://images.unsplash.com/photo-1616594039964-40891a909d99?q=80&w=800&auto=format&fit=crop" alt="Kids Bed" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4">
+                        <h3 class="font-serif text-2xl font-bold mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Dreamy Nights</h3>
+                        <p class="text-sm text-gray-300 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Bunk Bed Set</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-28 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-brand-gold font-bold uppercase tracking-widest mb-2">What We Do</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold">Our Expertise</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:border-brand-gold transition-colors group" data-aos="fade-up">
+                    <div class="w-16 h-16 bg-brand-gold/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-gold transition-colors">
+                        <i class="fas fa-couch text-2xl text-brand-gold group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Custom Furniture</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Don't settle for standard sizes. We build furniture that fits your space and style perfectly, from concept to creation.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Modular Kitchens</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Wardrobes & Storage</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Sofas & Beds</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:border-brand-gold transition-colors group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-brand-gold/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-gold transition-colors">
+                        <i class="fas fa-pencil-ruler text-2xl text-brand-gold group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Interior Design</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Transform your house into a home. Our designers create cohesive, beautiful environments that reflect your personality.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> 2D/3D Visualization</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Color Consultation</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Space Planning</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:border-brand-gold transition-colors group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-brand-gold/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-gold transition-colors">
+                        <i class="fas fa-lightbulb text-2xl text-brand-gold group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Accessories & Decor</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Complete the look with our curated selection of lighting, rugs, curtains, and decorative accents.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Lighting Solutions</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Wall Art & Mirrors</li>
+                        <li><i class="fas fa-check text-brand-gold mr-2"></i> Home Decor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 md:py-28 bg-brand-cream">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-brand-gold font-bold uppercase tracking-widest mb-2">Testimonials</p>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-dark font-bold">Happy Clients</h2>
+                <div class="w-20 h-1 bg-brand-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto" data-aos="zoom-in">
+                <!-- Review Slider Container -->
+                <div class="overflow-hidden relative" id="review-container">
+                    <div class="flex transition-transform duration-500 ease-in-out" id="review-track">
+                        <!-- Review 1 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white p-8 md:p-12 rounded-sm shadow-lg text-center relative">
+                                <i class="fas fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                                <p class="text-gray-600 italic mb-6 text-lg leading-relaxed">
+                                    "Vinika Furnishers did an amazing job with our living room. The custom sofa fits perfectly and the quality of the wood is exceptional. Highly recommended for anyone in Haldwani!"
+                                </p>
+                                <div class="flex items-center justify-center gap-1 text-brand-gold mb-4">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-xl text-brand-dark">Rohit Sharma</h4>
+                                <p class="text-sm text-gray-500">Residential Client</p>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white p-8 md:p-12 rounded-sm shadow-lg text-center relative">
+                                <i class="fas fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                                <p class="text-gray-600 italic mb-6 text-lg leading-relaxed">
+                                    "We got our office interior designed by them. Professional team, timely delivery, and the 3D visualization beforehand helped us make better decisions."
+                                </p>
+                                <div class="flex items-center justify-center gap-1 text-brand-gold mb-4">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-xl text-brand-dark">Priya & Ankit</h4>
+                                <p class="text-sm text-gray-500">Business Owners</p>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="w-full flex-shrink-0 px-4">
+                            <div class="bg-white p-8 md:p-12 rounded-sm shadow-lg text-center relative">
+                                <i class="fas fa-quote-left text-4xl text-brand-gold/20 absolute top-6 left-6"></i>
+                                <p class="text-gray-600 italic mb-6 text-lg leading-relaxed">
+                                    "The best furniture shop in Haldwani. I bought a complete bedroom set and a dining table. The craftsmanship is top-notch and prices are very reasonable."
+                                </p>
+                                <div class="flex items-center justify-center gap-1 text-brand-gold mb-4">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <h4 class="font-serif font-bold text-xl text-brand-dark">Vikram Singh</h4>
+                                <p class="text-sm text-gray-500">Local Resident</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button id="prev-review" class="absolute top-1/2 -left-4 md:-left-12 transform -translate-y-1/2 bg-white text-brand-dark w-10 h-10 rounded-full shadow-md hover:bg-brand-gold hover:text-white transition-colors flex items-center justify-center z-10">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="next-review" class="absolute top-1/2 -right-4 md:-right-12 transform -translate-y-1/2 bg-white text-brand-dark w-10 h-10 rounded-full shadow-md hover:bg-brand-gold hover:text-white transition-colors flex items-center justify-center z-10">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-28 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Contact Info -->
+                <div class="lg:w-5/12" data-aos="fade-right">
+                    <p class="text-brand-gold font-bold uppercase tracking-widest mb-2">Get in Touch</p>
+                    <h2 class="font-serif text-4xl md:text-5xl text-brand-dark font-bold mb-6">Visit Our Showroom</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Have a project in mind? Looking for that perfect piece of furniture? Visit us or send us a message. We'd love to hear from you.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold text-xl flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-lg">Location</h4>
+                                <p class="text-gray-600">Bareilly-Nainital Road, Near Domino's Pizza,<br>Haldwani, Uttarakhand, 263139</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold text-xl flex-shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-lg">Phone</h4>
+                                <p class="text-gray-600">+91 99710 17005</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold text-xl flex-shrink-0">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark text-lg">Opening Hours</h4>
+                                <p class="text-gray-600">Mon - Sat: 10:00 AM - 8:00 PM</p>
+                                <p class="text-gray-600">Sunday: By Appointment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                    <div class="mt-8 rounded-sm overflow-hidden shadow-lg border border-gray-200 h-64 w-full">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3476.338849999999!2d79.5281!3d29.2183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDEzJzA2LjAiTiA3OcKwMzEnNDEuMiJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:w-7/12" data-aos="fade-left">
+                    <form id="contact-form" class="bg-brand-cream p-8 md:p-10 rounded-sm shadow-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-sm border border-gray-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Phone</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-sm border border-gray-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white" placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-sm border border-gray-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white" placeholder="you@example.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Service Interested In</label>
+                            <select class="w-full px-4 py-3 rounded-sm border border-gray-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white">
+                                <option>Furniture Manufacturing</option>
+                                <option>Interior Design</option>
+                                <option>Custom Furniture</option>
+                                <option>Accessories</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-sm border border-gray-300 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-dark text-white font-bold py-4 rounded-sm hover:bg-brand-gold transition-colors uppercase tracking-wider">
+                            Send Message
+                        </button>
+                        <p id="form-status" class="mt-4 text-center text-sm font-bold hidden"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-brand-gold flex items-center justify-center rounded-sm font-serif font-bold">V</div>
+                        <span class="font-serif text-xl font-bold">Vinika Furnishers</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Crafting dreams into reality with premium furniture and interior design solutions in Haldwani.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-brand-gold">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-brand-gold">Services</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Custom Furniture</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Interior Design</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Modular Kitchens</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Office Furniture</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Home Decor</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif font-bold text-lg mb-6 text-brand-gold">Contact Info</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-brand-gold"></i>
+                            <span>Bareilly-Nainital Rd, Near Domino's, Haldwani</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-brand-gold"></i>
+                            <span>+91 99710 17005</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-brand-gold"></i>
+                            <span>info@vinikafurnishers.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm"> Vinika Furnishers. All Rights Reserved.</p>
+                <p class="text-gray-500 text-sm">Designed with <i class="fas fa-heart text-red-500 mx-1"></i> in Haldwani</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919971017005" target="_blank" class="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300 animate-pulse" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+        <!-- Call -->
+        <a href="tel:+919971017005" class="w-14 h-14 bg-brand-gold text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300" title="Call Now">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize AOS Animation Library
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+        });
+
+        // Remove Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const navLogoText = document.getElementById('nav-logo-text');
+        const navSubText = document.getElementById('nav-sub-text');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuBtn = document.getElementById('menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navLogoText.classList.remove('text-white');
+                navLogoText.classList.add('text-brand-dark');
+                navSubText.classList.remove('text-white/80');
+                navSubText.classList.add('text-brand-dark/80');
+                menuBtn.classList.remove('text-white');
+                menuBtn.classList.add('text-brand-dark');
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-brand-dark');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+                navLogoText.classList.add('text-white');
+                navLogoText.classList.remove('text-brand-dark');
+                navSubText.classList.add('text-white/80');
+                navSubText.classList.remove('text-brand-dark/80');
+                menuBtn.classList.add('text-white');
+                menuBtn.classList.remove('text-brand-dark');
+
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-brand-dark');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // Gallery Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-white');
+                    b.classList.add('text-brand-dark');
+                });
+                // Add active to clicked
+                btn.classList.add('bg-brand-dark', 'text-white');
+                btn.classList.remove('text-brand-dark');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Set initial active state for filter buttons manually in JS to match Tailwind classes logic if needed
+        // (Handled via CSS classes in HTML above, but logic ensures smooth transitions)
+
+        // Reviews Slider
+        const reviewTrack = document.getElementById('review-track');
+        const prevBtn = document.getElementById('prev-review');
+        const nextBtn = document.getElementById('next-review');
+        let currentIndex = 0;
+        const totalReviews = 3;
+
+        function updateSlider() {
+            const width = reviewTrack.clientWidth / totalReviews; // approximate width logic
+            // Actually, since items are w-full and container is overflow hidden, we translate by 100% * index
+            reviewTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % totalReviews;
+            updateSlider();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + totalReviews) % totalReviews;
+            updateSlider();
+        });
+
+        // Auto slide reviews
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalReviews;
+            updateSlider();
+        }, 5000);
+
+        // Contact Form Handling
+        const form = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate sending
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                form.reset();
+                
+                formStatus.innerText = "Thank you! We will contact you shortly.";
+                formStatus.classList.remove('hidden', 'text-red-500');
+                formStatus.classList.add('text-green-600');
+                
+                setTimeout(() => {
+                    formStatus.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
